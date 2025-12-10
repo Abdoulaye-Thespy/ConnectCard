@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eric Njoya - Agro-entrepreneur | Emergence 237</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #034505;
+            --primary-light: #056d07;
+            --primary-dark: #023004;
+            --secondary: #e8b909;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --gray: #f5f5f5;
+            --text: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card {
+            width: 100%;
+            max-width: 450px;
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: var(--dark);
+            color: var(--light);
+            padding: 25px 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+        
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 2px solid var(--secondary);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background: #000;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            background: linear-gradient(rgba(3, 69, 5, 0.8), rgba(2, 48, 4, 0.9)), url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .video-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .video-placeholder p {
+            font-size: 1rem;
+            max-width: 80%;
+            text-align: center;
+        }
+        
+        .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+        
+        .title {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .company {
+            font-size: 1.3rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(3, 69, 5, 0.2);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+        }
+        
+        .bio {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        
+        .locations {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .location-card {
+            background: var(--gray);
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .location-card.siege {
+            border-left-color: var(--secondary);
+            background: linear-gradient(to right, rgba(232, 185, 9, 0.1), var(--gray));
+        }
+        
+        .location-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .siege .location-name {
+            color: var(--primary-dark);
+        }
+        
+        .location-name i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        .siege .location-name i {
+            color: var(--secondary);
+        }
+        
+        .location-phone {
+            color: var(--text);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .location-phone i {
+            margin-right: 8px;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .contact-info i {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+        
+        .roles-list {
+            list-style: none;
+        }
+        
+        .roles-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .roles-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0 25px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark);
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dark);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-3px);
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            gap: 10px;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(3, 69, 5, 0.3);
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                max-width: 380px;
+            }
+            
+            .card-header {
+                padding: 20px 20px 15px;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .name {
+                font-size: 1.6rem;
+            }
+            
+            .video-container {
+                height: 180px;
+            }
+            
+            .locations {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="logo-section">
+                <div class="logo-placeholder">E237</div>
+                <h2 class="company">EMERGENCE 237</h2>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <i class="fab fa-youtube"></i>
+                    <p>Vidéo de présentation - Agro-entrepreneuriat</p>
+                </div>
+            </div>
+            
+            <h1 class="name">Eric Njoya</h1>
+            <p class="title">Agro-entrepreneur | Promoteur</p>
+        </div>
+        
+        <div class="card-body">
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-user-tie"></i> À Propos</h3>
+                <p class="bio">
+                    Promoteur visionnaire d'Emergence 237, Eric Njoya est un agro-entrepreneur engagé dans le développement de l'agriculture durable au Cameroun. Son entreprise œuvre pour l'autosuffisance alimentaire, la transformation agricole et la création d'emplois dans le secteur agro-industriel.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> Nos Implantations</h3>
+                <div class="locations">
+                    <div class="location-card siege">
+                        <div class="location-name">
+                            <i class="fas fa-home"></i> Siège Social - Koutaba
+                        </div>
+                        <p>Quartier administratif, Koutaba</p>
+                        <div class="location-phone">
+                            <i class="fas fa-phone"></i> +237 690 911 278
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-name">
+                            <i class="fas fa-truck"></i> Centre de Distribution - Bafoussam
+                        </div>
+                        <p>Marché central, Point de vente principal</p>
+                        <div class="location-phone">
+                            <i class="fas fa-phone"></i> +237 677 234 567
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-name">
+                            <i class="fas fa-store"></i> Centre de Distribution - Douala
+                        </div>
+                        <p>Bonabéri, Dépôt et distribution</p>
+                        <div class="location-phone">
+                            <i class="fas fa-phone"></i> +237 677 345 678
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-name">
+                            <i class="fas fa-building"></i> Centre de Distribution - Yaoundé
+                        </div>
+                        <p>Mfoundi, Point de vente et dépôt</p>
+                        <div class="location-phone">
+                            <i class="fas fa-phone"></i> +237 677 123 456
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-briefcase"></i> Domaines d'Activité</h3>
+                <ul class="roles-list">
+                    <li>Production agricole durable</li>
+                    <li>Transformation agro-alimentaire</li>
+                    <li>Commercialisation de produits agricoles</li>
+                    <li>Distribution nationale de produits</li>
+                    <li>Exportation de produits du terroir</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title"><i class="fas fa-address-card"></i> Contact Direct</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> +237 690 911 278 (Koutaba)</li>
+                    <li><i class="fas fa-phone"></i> +237 680 849 755 (Mobile)</li>
+                    <li><i class="fas fa-envelope"></i> eric.njoya@emergence237.cm</li>
+                    <li><i class="fas fa-envelope"></i> contact@emergence237.cm</li>
+                    <li><i class="fas fa-globe"></i> www.emergence237.cm</li>
+                </ul>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <button class="download-btn" onclick="downloadVCard()">
+                <i class="fas fa-download"></i> Sauvegarder le Contact
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadVCard() {
+            const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Njoya;Eric;;;
+FN:Eric Njoya
+ORG:Emergence 237
+TITLE:Agro-entrepreneur | Promoteur
+TEL;TYPE=WORK,VOICE:+237690911278
+TEL;TYPE=WORK,VOICE:+237680849755
+TEL;TYPE=WORK,VOICE:+237677123456
+TEL;TYPE=WORK,VOICE:+237677234567
+TEL;TYPE=WORK,VOICE:+237677345678
+EMAIL;TYPE=WORK,INTERNET:eric.njoya@emergence237.cm
+EMAIL;TYPE=WORK,INTERNET:contact@emergence237.cm
+ADR;TYPE=WORK:;;Quartier administratif;Koutaba;;CM
+ADR;TYPE=WORK:;;Marché central, Point de vente principal;Bafoussam;;CM
+ADR;TYPE=WORK:;;Bonabéri, Dépôt et distribution;Douala;;CM
+ADR;TYPE=WORK:;;Mfoundi, Point de vente et dépôt;Yaoundé;;CM
+URL:www.emergence237.cm
+ROLE:Production agricole durable;Transformation agro-alimentaire;Commercialisation de produits agricoles;Distribution nationale de produits;Exportation de produits du terroir
+NOTE:Promoteur visionnaire d'Emergence 237, Eric Njoya est un agro-entrepreneur engagé dans le développement de l'agriculture durable au Cameroun.
+END:VCARD`;
+            
+            const blob = new Blob([vCardData], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'Eric_Njoya_Emergence237.vcf';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
