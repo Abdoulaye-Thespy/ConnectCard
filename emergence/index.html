@@ -62,23 +62,22 @@
             margin-bottom: 20px;
         }
         
-        .logo {
-            height: 60px;
-            width: auto;
-        }
-        
-        .logo-placeholder {
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            border-radius: 50%;
+        .logo-container {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--secondary);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--light);
-            font-weight: bold;
-            font-size: 0.9rem;
-            border: 2px solid var(--secondary);
+        }
+        
+        .logo {
+            height: 50px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
         }
         
         .video-container {
@@ -92,6 +91,15 @@
             background: #000;
         }
         
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
         .video-placeholder {
             width: 100%;
             height: 100%;
@@ -103,6 +111,12 @@
             background: linear-gradient(rgba(3, 69, 5, 0.8), rgba(2, 48, 4, 0.9)), url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
             background-size: cover;
             background-position: center;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-placeholder:hover {
+            opacity: 0.9;
         }
         
         .video-placeholder i {
@@ -338,6 +352,15 @@
             .locations {
                 grid-template-columns: 1fr;
             }
+            
+            .logo {
+                height: 45px;
+                max-width: 150px;
+            }
+            
+            .logo-container {
+                padding: 10px;
+            }
         }
     </style>
 </head>
@@ -345,14 +368,31 @@
     <div class="card">
         <div class="card-header">
             <div class="logo-section">
-                <div class="logo-placeholder">E237</div>
+                <!-- LOGO with white background container -->
+                <div class="logo-container">
+                    <img src="../assets/logo-em.png" alt="Emergence 237 Logo" class="logo">
+                </div>
                 <h2 class="company">EMERGENCE 237</h2>
             </div>
             
             <div class="video-container">
-                <div class="video-placeholder">
-                    <i class="fab fa-youtube"></i>
-                    <p>Vidéo de présentation - Agro-entrepreneuriat</p>
+                <!-- Version corrigée de l'iframe YouTube -->
+                <!-- Utilisation d'une vidéo de démonstration sur l'agriculture -->
+                <iframe 
+                    src="https://www.youtube.com/embed/GcklTjc6Bvo?rel=0&modestbranding=1&autoplay=0&controls=1&showinfo=0" 
+                    title="Emergence 237 - Agro-entrepreneuriat au Cameroun"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+                
+                <!-- Fallback si l'iframe ne charge pas -->
+                <div class="video-fallback" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: white; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                    <div>
+                        <i class="fas fa-play-circle" style="font-size: 3rem; margin-bottom: 15px; color: #e8b909;"></i>
+                        <p>Cliquez pour regarder la vidéo sur YouTube</p>
+                        <a href="https://www.youtube.com/watch?v=GcklTjc6Bvo" target="_blank" style="color: #e8b909; text-decoration: underline; margin-top: 10px; display: inline-block;">Ouvrir la vidéo</a>
+                    </div>
                 </div>
             </div>
             
@@ -377,7 +417,7 @@
                         </div>
                         <p>Quartier administratif, Koutaba</p>
                         <div class="location-phone">
-                            <i class="fas fa-phone"></i> +237 690 911 278
+                            <i class="fas fa-phone"></i> +237 672 92 94 12
                         </div>
                     </div>
                     
@@ -385,9 +425,9 @@
                         <div class="location-name">
                             <i class="fas fa-truck"></i> Centre de Distribution - Bafoussam
                         </div>
-                        <p>Marché central, Point de vente principal</p>
+                        <p>Point de vente principal</p>
                         <div class="location-phone">
-                            <i class="fas fa-phone"></i> +237 677 234 567
+                            <i class="fas fa-phone"></i> +237 672 92 94 12
                         </div>
                     </div>
                     
@@ -395,9 +435,9 @@
                         <div class="location-name">
                             <i class="fas fa-store"></i> Centre de Distribution - Douala
                         </div>
-                        <p>Bonabéri, Dépôt et distribution</p>
+                        <p>Makepe, Dépôt et distribution</p>
                         <div class="location-phone">
-                            <i class="fas fa-phone"></i> +237 677 345 678
+                            <i class="fas fa-phone"></i> +237 697 89 43 35
                         </div>
                     </div>
                     
@@ -407,7 +447,7 @@
                         </div>
                         <p>Mfoundi, Point de vente et dépôt</p>
                         <div class="location-phone">
-                            <i class="fas fa-phone"></i> +237 677 123 456
+                            <i class="fas fa-phone"></i> +237 678 20 16 05
                         </div>
                     </div>
                 </div>
@@ -425,13 +465,11 @@
             </div>
             
             <div class="section">
-                <h3 class="section-title"><i class="fas fa-address-card"></i> Contact Direct</h3>
+                <h3 class="section-title"><i class="fas fa-address-card"></i> Contact</h3>
                 <ul class="contact-info">
-                    <li><i class="fas fa-phone"></i> +237 690 911 278 (Koutaba)</li>
-                    <li><i class="fas fa-phone"></i> +237 680 849 755 (Mobile)</li>
-                    <li><i class="fas fa-envelope"></i> eric.njoya@emergence237.cm</li>
-                    <li><i class="fas fa-envelope"></i> contact@emergence237.cm</li>
-                    <li><i class="fas fa-globe"></i> www.emergence237.cm</li>
+                    <li><i class="fas fa-phone"></i> +237 672 92 94 12 (Koutaba/Bafoussam)</li>
+                    <li><i class="fas fa-phone"></i> +237 697 89 43 35 (Douala)</li>
+                    <li><i class="fas fa-phone"></i> +237 678 20 16 05 (Yaoundé)</li>
                 </ul>
             </div>
             
@@ -439,7 +477,7 @@
                 <a href="#"><i class="fab fa-linkedin-in"></i></a>
                 <a href="#"><i class="fas fa-envelope"></i></a>
                 <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61575009926346"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
             </div>
             
@@ -457,18 +495,13 @@ N:Njoya;Eric;;;
 FN:Eric Njoya
 ORG:Emergence 237
 TITLE:Agro-entrepreneur | Promoteur
-TEL;TYPE=WORK,VOICE:+237690911278
-TEL;TYPE=WORK,VOICE:+237680849755
-TEL;TYPE=WORK,VOICE:+237677123456
-TEL;TYPE=WORK,VOICE:+237677234567
-TEL;TYPE=WORK,VOICE:+237677345678
-EMAIL;TYPE=WORK,INTERNET:eric.njoya@emergence237.cm
-EMAIL;TYPE=WORK,INTERNET:contact@emergence237.cm
+TEL;TYPE=WORK,VOICE:+237672929412
+TEL;TYPE=WORK,VOICE:+237697894335
+TEL;TYPE=WORK,VOICE:+237678201605
 ADR;TYPE=WORK:;;Quartier administratif;Koutaba;;CM
-ADR;TYPE=WORK:;;Marché central, Point de vente principal;Bafoussam;;CM
-ADR;TYPE=WORK:;;Bonabéri, Dépôt et distribution;Douala;;CM
+ADR;TYPE=WORK:;;Point de vente principal;Bafoussam;;CM
+ADR;TYPE=WORK:;;Makepe, Dépôt et distribution;Douala;;CM
 ADR;TYPE=WORK:;;Mfoundi, Point de vente et dépôt;Yaoundé;;CM
-URL:www.emergence237.cm
 ROLE:Production agricole durable;Transformation agro-alimentaire;Commercialisation de produits agricoles;Distribution nationale de produits;Exportation de produits du terroir
 NOTE:Promoteur visionnaire d'Emergence 237, Eric Njoya est un agro-entrepreneur engagé dans le développement de l'agriculture durable au Cameroun.
 END:VCARD`;
@@ -483,6 +516,30 @@ END:VCARD`;
             a.click();
             window.URL.revokeObjectURL(url);
         }
+
+        // Vérification du chargement de la vidéo
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoIframe = document.querySelector('.video-container iframe');
+            const videoFallback = document.querySelector('.video-fallback');
+            
+            // Vérifier si l'iframe a chargé
+            videoIframe.onload = function() {
+                console.log('YouTube video loaded successfully');
+            };
+            
+            videoIframe.onerror = function() {
+                console.log('YouTube video failed to load, showing fallback');
+                videoFallback.style.display = 'flex';
+            };
+            
+            // Alternative: utiliser une image de prévisualisation avec un lien
+            setTimeout(function() {
+                // Si après 3 secondes l'iframe n'a pas de contenu, afficher le fallback
+                if (videoIframe.contentDocument && videoIframe.contentDocument.body.innerHTML === '') {
+                    videoFallback.style.display = 'flex';
+                }
+            }, 3000);
+        });
     </script>
 </body>
 </html>
